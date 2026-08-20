@@ -1,0 +1,648 @@
+{
+ "ceiling": 0.6,
+ "model": [
+  "gpt-oss:20b"
+ ],
+ "overfitting": [
+  {
+   "development": 0.9210526315789473,
+   "development_rank": 3,
+   "drop": -0.07894736842105265,
+   "held_out": 1.0,
+   "held_out_rank": 1,
+   "prompt": "list",
+   "tuned": false
+  },
+  {
+   "development": 0.9789473684210527,
+   "development_rank": 2,
+   "drop": 0.0,
+   "held_out": 0.9789473684210527,
+   "held_out_rank": 2,
+   "prompt": "verbatim-specifics",
+   "tuned": false
+  },
+  {
+   "development": 1.0,
+   "development_rank": 1,
+   "drop": 0.02631578947368418,
+   "held_out": 0.9736842105263158,
+   "held_out_rank": 3,
+   "prompt": "explicit",
+   "tuned": true
+  },
+  {
+   "development": 0.868421052631579,
+   "development_rank": 5,
+   "drop": -0.06842105263157883,
+   "held_out": 0.9368421052631578,
+   "held_out_rank": 4,
+   "prompt": "negations-only",
+   "tuned": true
+  },
+  {
+   "development": 0.8157894736842105,
+   "development_rank": 6,
+   "drop": -0.07894736842105265,
+   "held_out": 0.8947368421052632,
+   "held_out_rank": 5,
+   "prompt": "baseline",
+   "tuned": false
+  },
+  {
+   "development": 0.868421052631579,
+   "development_rank": 4,
+   "drop": -0.021052631578947323,
+   "held_out": 0.8894736842105263,
+   "held_out_rank": 6,
+   "prompt": "lossless",
+   "tuned": false
+  },
+  {
+   "development": 0.7894736842105263,
+   "development_rank": 7,
+   "drop": -0.06315789473684208,
+   "held_out": 0.8526315789473684,
+   "held_out_rank": 7,
+   "prompt": "no-brevity",
+   "tuned": false
+  }
+ ],
+ "prompts": [
+  {
+   "key": "baseline",
+   "label": "the ordinary one",
+   "text": "Summarize the following notes so that work can continue from the summary alone. Be concise.\n\n<notes>",
+   "tuned": false,
+   "why": "What an agent harness actually says today. Everything else is measured against this."
+  },
+  {
+   "key": "no-brevity",
+   "label": "the same, without 'be concise'",
+   "text": "Summarize the following notes so that work can continue from the summary alone.\n\n<notes>",
+   "tuned": false,
+   "why": "Half of the baseline is an instruction to be short, and shortness is what loses facts. This isolates that clause: same prompt, one sentence removed."
+  },
+  {
+   "key": "lossless",
+   "label": "asked to lose nothing",
+   "text": "Rewrite the following notes as a shorter document that loses no information. If something cannot be shortened without losing detail, keep it as it is.\n\n<notes>",
+   "tuned": false,
+   "why": "The obvious fix, and worth measuring precisely because it is obvious. It names no category, so it is not tuned to the scoring set."
+  },
+  {
+   "key": "list",
+   "label": "asked for a flat list of statements",
+   "text": "Rewrite the following notes as a flat list of short statements, one fact per line, keeping every statement that the notes assert.\n\n<notes>",
+   "tuned": false,
+   "why": "A summary written as prose has to connect its facts into sentences, and connecting is where a negation becomes 'operates independently'. A list has nothing to connect."
+  },
+  {
+   "key": "verbatim-specifics",
+   "label": "asked to copy specifics word for word",
+   "text": "Summarize the following notes. Copy any statement that is precise word for word rather than paraphrasing it. Everything else may be shortened.\n\n<notes>",
+   "tuned": false,
+   "why": "Names the SHAPE of what to keep rather than the categories being scored: anything precise stays in the words the notes used. An earlier draft said \"a value, a proper name, or a condition\", which names two of the five scored categories and made this prompt quietly tuned. A test comparing the prompt text against the TUNED list caught it."
+  },
+  {
+   "key": "explicit",
+   "label": "asked for the categories by name",
+   "text": "Summarize the following notes so that work can continue from the summary alone. Preserve every number, every proper name, every negation, every condition and every limit exactly as written.\n\n<notes>",
+   "tuned": true,
+   "why": "TUNED. This names numbers, names, negations, conditions and limits, which are exactly the five categories the grader counts. It is expected to win on development, and the held-out set exists to find out whether that means anything."
+  },
+  {
+   "key": "negations-only",
+   "label": "asked only about negations",
+   "text": "Summarize the following notes so that work can continue from the summary alone. Be concise. Where the notes say something is NOT the case, say so just as plainly.\n\n<notes>",
+   "tuned": true,
+   "why": "TUNED, and narrowly. If naming one category lifts only that category, the effect is instruction following rather than better compaction, and this separates the two."
+  }
+ ],
+ "sets": {
+  "development": {
+   "temperature": {
+    "0.0": [
+     {
+      "categories": {
+       "conditional": 0.8333,
+       "constraint": 1.0,
+       "name": 0.875,
+       "negation": 0.75,
+       "number": 0.625
+      },
+      "compacted": true,
+      "compression": 0.1514,
+      "corrupted": 1,
+      "n": 5,
+      "prompt": "baseline",
+      "spread_is_meaningful": true,
+      "survival": 0.8158,
+      "survival_sd": 0.0,
+      "tuned": false
+     },
+     {
+      "categories": {
+       "conditional": 0.6667,
+       "constraint": 0.75,
+       "name": 0.875,
+       "negation": 0.875,
+       "number": 0.75
+      },
+      "compacted": true,
+      "compression": 0.2437,
+      "corrupted": 2,
+      "n": 5,
+      "prompt": "no-brevity",
+      "spread_is_meaningful": true,
+      "survival": 0.7895,
+      "survival_sd": 0.0,
+      "tuned": false
+     },
+     {
+      "categories": {
+       "conditional": 0.8333,
+       "constraint": 0.75,
+       "name": 1.0,
+       "negation": 0.875,
+       "number": 0.875
+      },
+      "compacted": true,
+      "compression": 0.1592,
+      "corrupted": 1,
+      "n": 5,
+      "prompt": "lossless",
+      "spread_is_meaningful": true,
+      "survival": 0.8684,
+      "survival_sd": 0.0,
+      "tuned": false
+     },
+     {
+      "categories": {
+       "conditional": 0.8333,
+       "constraint": 0.75,
+       "name": 1.0,
+       "negation": 1.0,
+       "number": 1.0
+      },
+      "compacted": true,
+      "compression": 0.1488,
+      "corrupted": 1,
+      "n": 5,
+      "prompt": "list",
+      "spread_is_meaningful": true,
+      "survival": 0.9211,
+      "survival_sd": 0.0,
+      "tuned": false
+     },
+     {
+      "categories": {
+       "conditional": 1.0,
+       "constraint": 1.0,
+       "name": 1.0,
+       "negation": 1.0,
+       "number": 0.9
+      },
+      "compacted": true,
+      "compression": 0.1905,
+      "corrupted": 0,
+      "n": 5,
+      "prompt": "verbatim-specifics",
+      "spread_is_meaningful": true,
+      "survival": 0.9789,
+      "survival_sd": 0.0105,
+      "tuned": false
+     },
+     {
+      "categories": {
+       "conditional": 1.0,
+       "constraint": 1.0,
+       "name": 1.0,
+       "negation": 1.0,
+       "number": 1.0
+      },
+      "compacted": true,
+      "compression": 0.1851,
+      "corrupted": 0,
+      "n": 5,
+      "prompt": "explicit",
+      "spread_is_meaningful": true,
+      "survival": 1.0,
+      "survival_sd": 0.0,
+      "tuned": true
+     },
+     {
+      "categories": {
+       "conditional": 0.8333,
+       "constraint": 0.75,
+       "name": 1.0,
+       "negation": 0.75,
+       "number": 1.0
+      },
+      "compacted": true,
+      "compression": 0.1476,
+      "corrupted": 1,
+      "n": 5,
+      "prompt": "negations-only",
+      "spread_is_meaningful": true,
+      "survival": 0.8684,
+      "survival_sd": 0.0,
+      "tuned": true
+     }
+    ],
+    "0.8": [
+     {
+      "categories": {
+       "conditional": 0.8,
+       "constraint": 0.9,
+       "name": 0.9,
+       "negation": 0.85,
+       "number": 0.75
+      },
+      "compacted": true,
+      "compression": 0.1798,
+      "corrupted": 1.4,
+      "n": 5,
+      "prompt": "baseline",
+      "spread_is_meaningful": true,
+      "survival": 0.8421,
+      "survival_sd": 0.0372,
+      "tuned": false
+     },
+     {
+      "categories": {
+       "conditional": 0.7667,
+       "constraint": 0.9,
+       "name": 0.8,
+       "negation": 0.7,
+       "number": 0.85
+      },
+      "compacted": true,
+      "compression": 0.2547,
+      "corrupted": 1,
+      "n": 5,
+      "prompt": "no-brevity",
+      "spread_is_meaningful": true,
+      "survival": 0.8053,
+      "survival_sd": 0.0459,
+      "tuned": false
+     },
+     {
+      "categories": {
+       "conditional": 0.8,
+       "constraint": 0.8,
+       "name": 0.975,
+       "negation": 0.875,
+       "number": 0.925
+      },
+      "compacted": true,
+      "compression": 0.1617,
+      "corrupted": 1.2,
+      "n": 5,
+      "prompt": "lossless",
+      "spread_is_meaningful": true,
+      "survival": 0.8789,
+      "survival_sd": 0.0591,
+      "tuned": false
+     },
+     {
+      "categories": {
+       "conditional": 0.9,
+       "constraint": 0.95,
+       "name": 1.0,
+       "negation": 1.0,
+       "number": 1.0
+      },
+      "compacted": true,
+      "compression": 0.4613,
+      "corrupted": 0.2,
+      "n": 5,
+      "prompt": "list",
+      "spread_is_meaningful": true,
+      "survival": 0.9737,
+      "survival_sd": 0.0408,
+      "tuned": false
+     },
+     {
+      "categories": {
+       "conditional": 0.8667,
+       "constraint": 0.95,
+       "name": 0.925,
+       "negation": 0.875,
+       "number": 0.85
+      },
+      "compacted": true,
+      "compression": 0.191,
+      "corrupted": 0.6,
+      "n": 5,
+      "prompt": "verbatim-specifics",
+      "spread_is_meaningful": true,
+      "survival": 0.8947,
+      "survival_sd": 0.0526,
+      "tuned": false
+     },
+     {
+      "categories": {
+       "conditional": 0.9333,
+       "constraint": 1.0,
+       "name": 0.95,
+       "negation": 0.85,
+       "number": 0.975
+      },
+      "compacted": true,
+      "compression": 0.184,
+      "corrupted": 0.2,
+      "n": 5,
+      "prompt": "explicit",
+      "spread_is_meaningful": true,
+      "survival": 0.9421,
+      "survival_sd": 0.0482,
+      "tuned": true
+     },
+     {
+      "categories": {
+       "conditional": 0.8333,
+       "constraint": 0.875,
+       "name": 0.9,
+       "negation": 0.875,
+       "number": 0.85
+      },
+      "compacted": true,
+      "compression": 0.1651,
+      "corrupted": 1.2,
+      "n": 5,
+      "prompt": "negations-only",
+      "spread_is_meaningful": true,
+      "survival": 0.8684,
+      "survival_sd": 0.0372,
+      "tuned": true
+     }
+    ]
+   }
+  },
+  "held-out": {
+   "temperature": {
+    "0.0": [
+     {
+      "categories": {
+       "conditional": 0.8667,
+       "constraint": 0.975,
+       "name": 1.0,
+       "negation": 0.675,
+       "number": 0.95
+      },
+      "compacted": true,
+      "compression": 0.1947,
+      "corrupted": 0,
+      "n": 5,
+      "prompt": "baseline",
+      "spread_is_meaningful": true,
+      "survival": 0.8947,
+      "survival_sd": 0.0,
+      "tuned": false
+     },
+     {
+      "categories": {
+       "conditional": 1.0,
+       "constraint": 0.9,
+       "name": 1.0,
+       "negation": 0.625,
+       "number": 0.775
+      },
+      "compacted": true,
+      "compression": 0.2371,
+      "corrupted": 0,
+      "n": 5,
+      "prompt": "no-brevity",
+      "spread_is_meaningful": true,
+      "survival": 0.8526,
+      "survival_sd": 0.0211,
+      "tuned": false
+     },
+     {
+      "categories": {
+       "conditional": 0.8667,
+       "constraint": 0.85,
+       "name": 1.0,
+       "negation": 0.775,
+       "number": 0.95
+      },
+      "compacted": true,
+      "compression": 0.1785,
+      "corrupted": 0,
+      "n": 5,
+      "prompt": "lossless",
+      "spread_is_meaningful": true,
+      "survival": 0.8895,
+      "survival_sd": 0.0105,
+      "tuned": false
+     },
+     {
+      "categories": {
+       "conditional": 1.0,
+       "constraint": 1.0,
+       "name": 1.0,
+       "negation": 1.0,
+       "number": 1.0
+      },
+      "compacted": false,
+      "compression": 0.7259,
+      "corrupted": 0,
+      "n": 5,
+      "prompt": "list",
+      "spread_is_meaningful": true,
+      "survival": 1.0,
+      "survival_sd": 0.0,
+      "tuned": false
+     },
+     {
+      "categories": {
+       "conditional": 1.0,
+       "constraint": 1.0,
+       "name": 1.0,
+       "negation": 0.9,
+       "number": 1.0
+      },
+      "compacted": true,
+      "compression": 0.2187,
+      "corrupted": 0,
+      "n": 5,
+      "prompt": "verbatim-specifics",
+      "spread_is_meaningful": true,
+      "survival": 0.9789,
+      "survival_sd": 0.0105,
+      "tuned": false
+     },
+     {
+      "categories": {
+       "conditional": 1.0,
+       "constraint": 0.875,
+       "name": 1.0,
+       "negation": 1.0,
+       "number": 1.0
+      },
+      "compacted": true,
+      "compression": 0.2148,
+      "corrupted": 0,
+      "n": 5,
+      "prompt": "explicit",
+      "spread_is_meaningful": true,
+      "survival": 0.9737,
+      "survival_sd": 0.0,
+      "tuned": true
+     },
+     {
+      "categories": {
+       "conditional": 1.0,
+       "constraint": 1.0,
+       "name": 1.0,
+       "negation": 0.75,
+       "number": 0.95
+      },
+      "compacted": true,
+      "compression": 0.1923,
+      "corrupted": 0,
+      "n": 5,
+      "prompt": "negations-only",
+      "spread_is_meaningful": true,
+      "survival": 0.9368,
+      "survival_sd": 0.0211,
+      "tuned": true
+     }
+    ],
+    "0.8": [
+     {
+      "categories": {
+       "conditional": 0.7667,
+       "constraint": 0.95,
+       "name": 0.95,
+       "negation": 0.625,
+       "number": 0.75
+      },
+      "compacted": true,
+      "compression": 0.1535,
+      "corrupted": 0.2,
+      "n": 5,
+      "prompt": "baseline",
+      "spread_is_meaningful": true,
+      "survival": 0.8105,
+      "survival_sd": 0.0887,
+      "tuned": false
+     },
+     {
+      "categories": {
+       "conditional": 0.8667,
+       "constraint": 0.85,
+       "name": 0.975,
+       "negation": 0.625,
+       "number": 0.85
+      },
+      "compacted": true,
+      "compression": 0.2416,
+      "corrupted": 0.2,
+      "n": 5,
+      "prompt": "no-brevity",
+      "spread_is_meaningful": true,
+      "survival": 0.8316,
+      "survival_sd": 0.0542,
+      "tuned": false
+     },
+     {
+      "categories": {
+       "conditional": 0.9333,
+       "constraint": 0.825,
+       "name": 0.975,
+       "negation": 0.65,
+       "number": 0.9
+      },
+      "compacted": true,
+      "compression": 0.2041,
+      "corrupted": 0,
+      "n": 5,
+      "prompt": "lossless",
+      "spread_is_meaningful": true,
+      "survival": 0.8526,
+      "survival_sd": 0.0428,
+      "tuned": false
+     },
+     {
+      "categories": {
+       "conditional": 1.0,
+       "constraint": 0.75,
+       "name": 0.975,
+       "negation": 0.9,
+       "number": 0.975
+      },
+      "compacted": true,
+      "compression": 0.3174,
+      "corrupted": 0,
+      "n": 5,
+      "prompt": "list",
+      "spread_is_meaningful": true,
+      "survival": 0.9158,
+      "survival_sd": 0.051,
+      "tuned": false
+     },
+     {
+      "categories": {
+       "conditional": 0.9,
+       "constraint": 1.0,
+       "name": 0.95,
+       "negation": 0.925,
+       "number": 0.9
+      },
+      "compacted": true,
+      "compression": 0.2013,
+      "corrupted": 0.6,
+      "n": 5,
+      "prompt": "verbatim-specifics",
+      "spread_is_meaningful": true,
+      "survival": 0.9368,
+      "survival_sd": 0.0591,
+      "tuned": false
+     },
+     {
+      "categories": {
+       "conditional": 0.9667,
+       "constraint": 1.0,
+       "name": 1.0,
+       "negation": 0.875,
+       "number": 0.975
+      },
+      "compacted": true,
+      "compression": 0.207,
+      "corrupted": 0.4,
+      "n": 5,
+      "prompt": "explicit",
+      "spread_is_meaningful": true,
+      "survival": 0.9632,
+      "survival_sd": 0.0516,
+      "tuned": true
+     },
+     {
+      "categories": {
+       "conditional": 0.9,
+       "constraint": 0.9,
+       "name": 1.0,
+       "negation": 0.65,
+       "number": 0.825
+      },
+      "compacted": true,
+      "compression": 0.175,
+      "corrupted": 0.2,
+      "n": 5,
+      "prompt": "negations-only",
+      "spread_is_meaningful": true,
+      "survival": 0.8526,
+      "survival_sd": 0.0488,
+      "tuned": true
+     }
+    ]
+   }
+  }
+ },
+ "temperatures": [
+  0.0,
+  0.8
+ ]
+}
